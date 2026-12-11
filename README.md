@@ -2,6 +2,10 @@
 
 Clockhush compares WAV recordings captured on different clocks. It finds time shifts in shared audio, estimates relative drift, and shows which windows support the fit. Preview a correction against the reference and export an aligned WAV using the reference sample rate.
 
+![Desktop workbench showing three WAV recordings, a drift slope, and a prepared correction preview](docs/desktop-clockhush.png)
+
+[View the narrow layout](docs/narrow-clockhush.png).
+
 ## Run locally
 
 Use Node.js 24 or newer. The workbench has no runtime package dependencies.

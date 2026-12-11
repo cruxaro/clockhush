@@ -8,7 +8,7 @@ The workbench accepts one- or two-channel little-endian RIFF/WAVE at 8 through 9
 
 Each file is limited to 18 MiB, six million sample values, or 150 seconds, whichever comes first. The workbench accepts up to four files totaling 32 MiB. Its worker decodes only the reference and the current target during comparisons. Analysis channels can be chosen separately on stereo inputs. The exported target retains its channels and original polarity.
 
-The interface reads files with browser file APIs. The server has no upload endpoints, and the app makes no outside requests. Waveform summaries and loaded file references last for the page session. A cancellable browser worker has a ten-second inspection, 20-second analysis, 14-second preview, and 30-second export budget. Cancelling or timing out discards the active job dynamically. It does not modify original files.
+The interface reads files with browser file APIs. The server has no upload endpoints, and the app makes no outside requests. Waveform summaries and loaded file references last for the page session. A cancellable browser worker has a ten-second inspection, 20-second analysis, 14-second preview, and 30-second export budget. Cancelling or timing out discards the active job. Original files remain on disk as supplied.
 
 ## Lag and confidence
 
