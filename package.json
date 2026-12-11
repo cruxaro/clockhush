@@ -1,0 +1,16 @@
+{
+  "name": "clockhush",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local WAV alignment and clock-drift measurement workbench",
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {"@playwright/test": "1.66.0"},
+  "files": ["server.js", "core/", "web/", "docs/"]
+}

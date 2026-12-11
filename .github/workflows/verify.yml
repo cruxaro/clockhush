@@ -1,0 +1,45 @@
+name: Verify Clockhush
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Node 24 and packaged startup
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Start the packed app without dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(mktemp -d)"
+          npm pack --pack-destination "$output"
+          tar -xzf "$output/clockhush-0.1.0.tgz" -C "$output"
+          node "$output/package/server.js" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 --fail --silent --show-error http://127.0.0.1:8090/ > "$output/index.html"
+          grep -F 'Audio clock drift' "$output/index.html"
+          curl --fail --silent --show-error http://127.0.0.1:8090/worker.js > "$output/worker.js"
+          grep -F 'function previewSpan' "$output/worker.js"
+
+  browser:
+    name: Chrome desktop and narrow
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run test:browser
