@@ -22,12 +22,21 @@ export function startServer(port = 8090) {
       response.writeHead(404).end('Page not found.');
       return;
     }
+    let contents;
+    try {
+      contents = readFileSync(new URL(asset[0], import.meta.url));
+    } catch {
+      response.writeHead(503, {
+        'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
+      }).end(request.method === 'HEAD' ? undefined : 'The Clockhush installation is incomplete. Reinstall the application files.');
+      return;
+    }
     response.writeHead(200, {
       'Content-Type': asset[1], 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
       'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'",
     });
-    response.end(request.method === 'HEAD' ? undefined : readFileSync(new URL(asset[0], import.meta.url)));
+    response.end(request.method === 'HEAD' ? undefined : contents);
   }).listen(port, '127.0.0.1');
 }
 
