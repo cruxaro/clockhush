@@ -8,10 +8,10 @@ Clockhush compares WAV recordings captured on different clocks. It finds time sh
 
 ## Run locally
 
-Use Node.js 24 or newer. The workbench has no runtime package dependencies. For a new checkout, authenticate GitHub CLI with access to the private repository.
+Use Node.js 24 or newer. The workbench has no runtime package dependencies.
 
 ```sh
-gh repo clone cruxaro/clockhush
+git clone https://github.com/cruxaro/clockhush.git
 cd clockhush
 npm start
 ```
